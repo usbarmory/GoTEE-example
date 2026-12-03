@@ -194,7 +194,7 @@ ifeq ($(TARGET),sifive_u)
 
 $(APP).elf: check_tamago qemu.dtb
 	cd $(DIR) && $(GOENV) $(TAMAGO) build -tags ${BUILD_TAGS} $(GOFLAGS) -o $(CURDIR)/bin/$(APP).elf && \
-	RT0=$$(riscv64-linux-gnu-readelf -a $(CURDIR)/bin/$(APP).elf|grep -i 'Entry point' | cut -dx -f2) && \
+	RT0=$$(readelf -a $(CURDIR)/bin/$(APP).elf|grep -i 'Entry point' | cut -dx -f2) && \
 	echo ".equ RT0_RISCV64_TAMAGO, 0x$$RT0" > $(CURDIR)/trusted_os_$(TARGET)/bios/cfg.inc && \
 	cd $(CURDIR)/trusted_os_$(TARGET)/bios && ./build.sh $(RUST_COMPILER)
 
