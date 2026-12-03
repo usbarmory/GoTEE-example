@@ -139,7 +139,7 @@ func (c *Console) Start() (err error) {
 		NoClientAuth: true,
 	}
 
-	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	key, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
 
 	if err != nil {
 		return fmt.Errorf("private key generation error: ", err)
