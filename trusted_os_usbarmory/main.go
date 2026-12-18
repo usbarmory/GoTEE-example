@@ -16,6 +16,7 @@ import (
 	_ "unsafe"
 
 	usbarmory "github.com/usbarmory/tamago/board/usbarmory/mk2"
+	"github.com/usbarmory/tamago/arm/tzc380"
 	"github.com/usbarmory/tamago/dma"
 	"github.com/usbarmory/tamago/soc/nxp/imx6ul"
 
@@ -74,6 +75,13 @@ func init() {
 	dma.Init(mem.SecureDMAStart, mem.SecureDMASize)
 
 	if imx6ul.Native {
+		// redundant enforcement of Region 0 (entire memory space) defaults
+		tzcAttr := (1 << tzc380.SP_SW_RD) | (1 << tzc380.SP_SW_WR)
+
+		if err := imx6ul.TZASC.EnableRegion(0, 0, 0, tzcAttr); err != nil {
+			panic("could not set TZASC defaults")
+		}
+
 		switch imx6ul.Family {
 		case imx6ul.IMX6UL:
 			imx6ul.SetARMFreq(imx6ul.Freq528)
