@@ -56,6 +56,11 @@ func configureTrustZone(lock bool, wdog bool) (err error) {
 			return
 		}
 
+		// allow NonSecure World R/W access to its own memory
+		if err = imx6ul.TZASC.EnableRegion(2, mem.NonSecureStart, mem.NonSecureSize, (1<<tzc380.SP_NW_RD)|(1<<tzc380.SP_NW_WR)); err != nil {
+			return
+		}
+
 		// restrict Secure World applet virtual region
 		if err = imx6ul.TZASC.EnableRegion(3, mem.AppletVirtualStart, mem.AppletSize, (1<<tzc380.SP_SW_RD)|(1<<tzc380.SP_SW_WR)); err != nil {
 			return

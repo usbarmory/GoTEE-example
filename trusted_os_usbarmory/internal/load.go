@@ -72,7 +72,7 @@ func loadApplet(lockstep bool) (ta *monitor.ExecCtx, err error) {
 		return
 	}
 
-	if ta, err = monitor.Load(image.Entry(), image.Region, true); err != nil {
+	if ta, err = monitor.Load(image.Entry(), imx6ul.ARM, image.Region, true); err != nil {
 		return nil, fmt.Errorf("SM could not load applet, %v", err)
 	}
 
@@ -116,7 +116,7 @@ func loadNormalWorld(lock bool) (os *monitor.ExecCtx, err error) {
 		return
 	}
 
-	if os, err = monitor.Load(image.Entry(), image.Region, false); err != nil {
+	if os, err = monitor.Load(image.Entry(), imx6ul.ARM, image.Region, false); err != nil {
 		return nil, fmt.Errorf("SM could not load kernel, %v", err)
 	}
 
@@ -185,7 +185,7 @@ func loadLinux(device string) (os *monitor.ExecCtx, err error) {
 		return
 	}
 
-	if os, err = monitor.Load(image.Entry(), image.Region, false); err != nil {
+	if os, err = monitor.Load(image.Entry(), imx6ul.ARM, image.Region, false); err != nil {
 		return nil, fmt.Errorf("SM could not load kernel, %v", err)
 	}
 

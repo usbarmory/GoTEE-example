@@ -32,9 +32,11 @@ import (
 
 const (
 	sshPort = 22
-	IP      = "10.0.0.1"
 	MAC     = "1a:55:89:a2:69:41"
 	hostMAC = "1a:55:89:a2:69:42"
+	CIDR    = "/24"
+	IP      = "10.0.0.1"
+	Gateway = "10.0.0.2"
 )
 
 // This example embeds the Trusted Applet and Main OS ELF binaries within the
@@ -62,6 +64,9 @@ func init() {
 	log.SetOutput(os.Stdout)
 
 	mem.Init()
+
+	imx6ul.CSU.Init()
+	imx6ul.TZASC.Init()
 
 	// Move DMA region to prevent NonSecure access, alternatively
 	// iRAM/OCRAM (default DMA region) can be locked down on its own (as it
@@ -111,11 +116,14 @@ func main() {
 
 	iface := gnet.Interface{}
 
-	if err := iface.Init(IP, MAC, hostMAC); err != nil {
+	if err := iface.Init(IP+CIDR, MAC, Gateway); err != nil {
 		log.Fatalf("SM could not initialize USB networking, %v", err)
 	}
 
 	iface.Stack.EnableICMP()
+
+	// hook interface into Go runtime
+	net.SocketFunc = iface.Stack.Socket
 
 	ecm := &usbnet.ECM{
 		Stack: iface.Stack,

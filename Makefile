@@ -15,7 +15,7 @@ REV = $(shell git rev-parse --short HEAD 2> /dev/null)
 SHELL = /bin/bash
 
 APP := ""
-TARGET ?= "usbarmory"
+TARGET ?= usbarmory
 TAMAGO ?= $(shell go tool -n github.com/usbarmory/tamago/cmd/tamago)
 
 ifeq ($(TARGET),sifive_u)
@@ -107,8 +107,9 @@ trusted_os_signed: imx_signed
 trusted_applet_go: APP=trusted_applet
 trusted_applet_go: DIR=$(CURDIR)/trusted_applet_go
 trusted_applet_go: TEXT_START=$(APPLET_START)
+trusted_applet_go: BUILD_TAGS := ${BUILD_TAGS},linkcpuinit,linkhwinit0
 trusted_applet_go: check_tamago
-	cd $(DIR) && $(GOENV) $(TAMAGO) build $(GOFLAGS) -tags linkcpuinit,linkhwinit0 -o $(CURDIR)/bin/$(APP).elf
+	cd $(DIR) && $(GOENV) $(TAMAGO) build $(GOFLAGS) -o $(CURDIR)/bin/$(APP).elf
 	mkdir -p $(CURDIR)/trusted_os_$(TARGET)/assets
 	cp $(CURDIR)/bin/trusted_applet.elf $(CURDIR)/trusted_os_$(TARGET)/assets
 
