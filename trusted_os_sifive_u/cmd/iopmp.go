@@ -16,12 +16,14 @@ import (
 	"golang.org/x/term"
 
 	"github.com/usbarmory/tamago/soc/sifive/physicalfilter"
+
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 )
 
 var Base uint32
 
 func init() {
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "iopmp",
 		Args:    1,
 		Pattern: regexp.MustCompile(`^iopmp (\d+)$`),

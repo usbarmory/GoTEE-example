@@ -8,11 +8,12 @@ package cmd
 import (
 	"golang.org/x/term"
 
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 	"github.com/usbarmory/GoTEE-example/trusted_os_sifive_u/internal"
 )
 
 func init() {
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "gotee",
 		Help: "S-Mode example w/ TamaGo unikernels",
 		Fn:   goteeCmd,

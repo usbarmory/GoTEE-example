@@ -14,17 +14,18 @@ import (
 
 	"github.com/usbarmory/tamago/soc/nxp/imx6ul"
 
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 	"github.com/usbarmory/GoTEE-example/trusted_os_usbarmory/internal"
 )
 
 func init() {
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "gotee",
 		Help: "TrustZone example w/ TamaGo unikernels",
 		Fn:   goteeCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "linux",
 		Args:    1,
 		Pattern: regexp.MustCompile(`^linux (uSD|eMMC)$`),
@@ -33,7 +34,7 @@ func init() {
 		Fn:      linuxCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "lockstep",
 		Args:    1,
 		Pattern: regexp.MustCompile(`^lockstep (.*)$`),

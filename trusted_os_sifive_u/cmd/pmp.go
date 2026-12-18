@@ -15,10 +15,12 @@ import (
 	"golang.org/x/term"
 
 	"github.com/usbarmory/tamago/soc/sifive/fu540"
+
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 )
 
 func init() {
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "pmp ",
 		Args:    1,
 		Pattern: regexp.MustCompile(`^pmp (\d+)$`),
@@ -27,7 +29,7 @@ func init() {
 		Fn:      pmpRead,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "pmp",
 		Args:    7,
 		Pattern: regexp.MustCompile(`^pmp (\d+) ([[:xdigit:]]+) (\S+) (\S+) (\S+) (\d+) (\S+)$`),

@@ -15,12 +15,14 @@ import (
 	"golang.org/x/term"
 
 	"github.com/usbarmory/tamago/dma"
+
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 )
 
 const maxBufferSize = 102400
 
 func init() {
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "peek",
 		Args:    2,
 		Pattern: regexp.MustCompile(`^peek ([[:xdigit:]]+) (\d+)$`),
@@ -29,7 +31,7 @@ func init() {
 		Fn:      memReadCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "poke",
 		Args:    2,
 		Pattern: regexp.MustCompile(`^poke ([[:xdigit:]]+) ([[:xdigit:]]+)$`),

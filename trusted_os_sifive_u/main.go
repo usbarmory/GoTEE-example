@@ -17,8 +17,9 @@ import (
 	"github.com/usbarmory/tamago/dma"
 
 	"github.com/usbarmory/GoTEE-example/internal/semihosting"
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 	"github.com/usbarmory/GoTEE-example/mem"
-	"github.com/usbarmory/GoTEE-example/trusted_os_sifive_u/cmd"
+	_ "github.com/usbarmory/GoTEE-example/trusted_os_sifive_u/cmd"
 	"github.com/usbarmory/GoTEE-example/trusted_os_sifive_u/internal"
 	"github.com/usbarmory/GoTEE-example/util"
 )
@@ -45,7 +46,7 @@ func init() {
 	mem.Init()
 	dma.Init(mem.SecureDMAStart, mem.SecureDMASize)
 
-	cmd.Banner = fmt.Sprintf("%s/%s (%s) • TEE Security Monitor (M-mode)", runtime.GOOS, runtime.GOARCH, runtime.Version())
+	shell.Banner = fmt.Sprintf("%s/%s (%s) • TEE Security Monitor (M-mode)", runtime.GOOS, runtime.GOARCH, runtime.Version())
 
 	gotee.TA = taELF
 	gotee.OS = osELF
@@ -53,7 +54,7 @@ func init() {
 
 func main() {
 	gotee.Console = util.NewScreenConsole()
-	cmd.SerialConsole(sifive_u.UART0)
+	shell.SerialConsole(sifive_u.UART0)
 
 	log.Printf("SM says goodbye")
 	semihosting.Exit()

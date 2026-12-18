@@ -18,8 +18,9 @@ import (
 	"github.com/usbarmory/tamago/soc/nxp/imx8mp"
 
 	"github.com/usbarmory/GoTEE-example/internal/semihosting"
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 	"github.com/usbarmory/GoTEE-example/mem"
-	"github.com/usbarmory/GoTEE-example/trusted_os_imx8mpevk/cmd"
+	_ "github.com/usbarmory/GoTEE-example/trusted_os_imx8mpevk/cmd"
 	"github.com/usbarmory/GoTEE-example/trusted_os_imx8mpevk/internal"
 	"github.com/usbarmory/GoTEE-example/util"
 )
@@ -46,7 +47,7 @@ func init() {
 	mem.Init()
 	dma.Init(mem.SecureDMAStart, mem.SecureDMASize)
 
-	cmd.Banner = fmt.Sprintf("%s/%s (%s) • TEE Security Monitor (Secure:%v EL%d)",
+	shell.Banner = fmt.Sprintf("%s/%s (%s) • TEE Security Monitor (Secure:%v EL%d)",
 		runtime.GOOS, runtime.GOARCH, runtime.Version(),
 		imx8mp.ARM64.Secure(), imx8mp.ARM64.CurrentEL())
 
@@ -56,7 +57,7 @@ func init() {
 
 func main() {
 	gotee.Console = util.NewScreenConsole()
-	cmd.SerialConsole(imx8mpevk.UART1)
+	shell.SerialConsole(imx8mpevk.UART1)
 
 	log.Printf("SM says goodbye")
 	semihosting.Exit()

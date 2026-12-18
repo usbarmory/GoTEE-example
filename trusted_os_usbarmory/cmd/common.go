@@ -15,16 +15,18 @@ import (
 	"golang.org/x/term"
 
 	usbarmory "github.com/usbarmory/tamago/board/usbarmory/mk2"
+
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 )
 
 func init() {
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "help",
 		Help: "this help",
 		Fn:   helpCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "exit, quit",
 		Args:    1,
 		Pattern: regexp.MustCompile(`^(exit|quit)$`),
@@ -32,19 +34,19 @@ func init() {
 		Fn:      exitCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "stack",
 		Help: "stack trace of current goroutine",
 		Fn:   stackCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "stackall",
 		Help: "stack trace of all goroutines",
 		Fn:   stackallCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "reboot",
 		Help: "reset device",
 		Fn:   rebootCmd,
@@ -52,7 +54,7 @@ func init() {
 }
 
 func helpCmd(term *term.Terminal, _ []string) (string, error) {
-	return Help(term), nil
+	return shell.Help(term), nil
 }
 
 func exitCmd(_ *term.Terminal, _ []string) (string, error) {

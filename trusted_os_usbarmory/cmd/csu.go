@@ -16,16 +16,18 @@ import (
 
 	"github.com/usbarmory/tamago/soc/nxp/csu"
 	"github.com/usbarmory/tamago/soc/nxp/imx6ul"
+
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 )
 
 func init() {
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "csl",
 		Help: "show config security levels (CSL)",
 		Fn:   cslCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "csl ",
 		Args:    3,
 		Pattern: regexp.MustCompile(`csl (\d+) (\d+) ([[:xdigit:]]+)`),
@@ -34,13 +36,13 @@ func init() {
 		Fn:      cslCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "sa",
 		Help: "show security access (SA)",
 		Fn:   saCmd,
 	})
 
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name:    "sa ",
 		Args:    2,
 		Pattern: regexp.MustCompile(`sa (\d+) (secure|nonsecure)`),

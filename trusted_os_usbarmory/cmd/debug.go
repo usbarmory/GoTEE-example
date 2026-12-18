@@ -13,12 +13,13 @@ import (
 
 	"golang.org/x/term"
 
+	"github.com/usbarmory/GoTEE-example/internal/shell"
 	layout "github.com/usbarmory/GoTEE-example/mem"
 	"github.com/usbarmory/GoTEE-example/util"
 )
 
 func init() {
-	Add(Cmd{
+	shell.Add(shell.Cmd{
 		Name: "allgptr",
 		Help: "memory forensics of applet goroutines",
 		Fn:   allgptrCmd,

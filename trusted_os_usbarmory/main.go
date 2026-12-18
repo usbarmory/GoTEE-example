@@ -15,8 +15,8 @@ import (
 	"time"
 	_ "unsafe"
 
-	usbarmory "github.com/usbarmory/tamago/board/usbarmory/mk2"
 	"github.com/usbarmory/tamago/arm/tzc380"
+	usbarmory "github.com/usbarmory/tamago/board/usbarmory/mk2"
 	"github.com/usbarmory/tamago/dma"
 	"github.com/usbarmory/tamago/soc/nxp/imx6ul"
 
@@ -27,7 +27,8 @@ import (
 	"github.com/usbarmory/GoTEE-example/mem"
 	"github.com/usbarmory/GoTEE-example/util"
 
-	"github.com/usbarmory/GoTEE-example/trusted_os_usbarmory/cmd"
+	"github.com/usbarmory/GoTEE-example/internal/shell"
+	_ "github.com/usbarmory/GoTEE-example/trusted_os_usbarmory/cmd"
 	"github.com/usbarmory/GoTEE-example/trusted_os_usbarmory/internal"
 )
 
@@ -103,7 +104,7 @@ func init() {
 		<-debugConsole
 	}
 
-	cmd.Banner = fmt.Sprintf("%s/%s (%s) • TEE security monitor (Secure World system/monitor)", runtime.GOOS, runtime.GOARCH, runtime.Version())
+	shell.Banner = fmt.Sprintf("%s/%s (%s) • TEE security monitor (Secure World system/monitor)", runtime.GOOS, runtime.GOARCH, runtime.Version())
 
 	gotee.TA = taELF
 	gotee.OS = osELF
@@ -111,7 +112,7 @@ func init() {
 
 func serialConsole() {
 	gotee.Console = util.NewScreenConsole()
-	cmd.SerialConsole(usbarmory.UART2)
+	shell.SerialConsole(usbarmory.UART2)
 
 	log.Printf("SM says goodbye")
 	semihosting.Exit()
@@ -151,7 +152,7 @@ func main() {
 	}
 
 	gotee.Console = &util.Console{
-		Handler:  cmd.Handler,
+		Handler:  shell.Handler,
 		Listener: listener,
 	}
 
