@@ -3,7 +3,7 @@
 // Use of this source code is governed by the license
 // that can be found in the LICENSE file.
 
-package cmd
+package shell
 
 import (
 	"bytes"
@@ -13,18 +13,16 @@ import (
 	"runtime/pprof"
 
 	"golang.org/x/term"
-
-	"github.com/usbarmory/GoTEE-example/internal/shell"
 )
 
 func init() {
-	shell.Add(shell.Cmd{
+	Add(Cmd{
 		Name: "help",
 		Help: "this help",
 		Fn:   helpCmd,
 	})
 
-	shell.Add(shell.Cmd{
+	Add(Cmd{
 		Name:    "exit, quit",
 		Args:    1,
 		Pattern: regexp.MustCompile(`^(exit|quit)$`),
@@ -32,13 +30,13 @@ func init() {
 		Fn:      exitCmd,
 	})
 
-	shell.Add(shell.Cmd{
+	Add(Cmd{
 		Name: "stack",
 		Help: "stack trace of current goroutine",
 		Fn:   stackCmd,
 	})
 
-	shell.Add(shell.Cmd{
+	Add(Cmd{
 		Name: "stackall",
 		Help: "stack trace of all goroutines",
 		Fn:   stackallCmd,
@@ -46,7 +44,7 @@ func init() {
 }
 
 func helpCmd(term *term.Terminal, _ []string) (string, error) {
-	return shell.Help(term), nil
+	return Help(term), nil
 }
 
 func exitCmd(_ *term.Terminal, _ []string) (string, error) {

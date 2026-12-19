@@ -3,7 +3,7 @@
 // Use of this source code is governed by the license
 // that can be found in the LICENSE file.
 
-package cmd
+package shell
 
 import (
 	"encoding/binary"
@@ -15,14 +15,12 @@ import (
 	"golang.org/x/term"
 
 	"github.com/usbarmory/tamago/dma"
-
-	"github.com/usbarmory/GoTEE-example/internal/shell"
 )
 
 const maxBufferSize = 102400
 
 func init() {
-	shell.Add(shell.Cmd{
+	Add(Cmd{
 		Name:    "peek",
 		Args:    2,
 		Pattern: regexp.MustCompile(`^peek ([[:xdigit:]]+) (\d+)$`),
@@ -31,7 +29,7 @@ func init() {
 		Fn:      memReadCmd,
 	})
 
-	shell.Add(shell.Cmd{
+	Add(Cmd{
 		Name:    "poke",
 		Args:    2,
 		Pattern: regexp.MustCompile(`^poke ([[:xdigit:]]+) ([[:xdigit:]]+)$`),
@@ -41,7 +39,7 @@ func init() {
 	})
 }
 
-func memCopy(start uint, size int, w []byte) (b []byte) {
+func MemCopy(start uint, size int, w []byte) (b []byte) {
 	mem, err := dma.NewRegion(start, size, true)
 
 	if err != nil {
@@ -82,7 +80,7 @@ func memReadCmd(_ *term.Terminal, arg []string) (res string, err error) {
 		return "", fmt.Errorf("size argument must be <= %d", maxBufferSize)
 	}
 
-	return hex.Dump(memCopy(uint(addr), int(size), nil)), nil
+	return hex.Dump(MemCopy(uint(addr), int(size), nil)), nil
 }
 
 func memWriteCmd(_ *term.Terminal, arg []string) (res string, err error) {
@@ -101,7 +99,7 @@ func memWriteCmd(_ *term.Terminal, arg []string) (res string, err error) {
 	buf := make([]byte, 4)
 	binary.BigEndian.PutUint32(buf, uint32(val))
 
-	memCopy(uint(addr), 4, buf)
+	MemCopy(uint(addr), 4, buf)
 
 	return
 }

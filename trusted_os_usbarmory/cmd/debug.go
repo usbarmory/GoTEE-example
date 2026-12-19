@@ -158,7 +158,7 @@ func allgptrCmd(term *term.Terminal, _ []string) (res string, err error) {
 		} else {
 			fmt.Fprintf(term, " - goroutine was active, sweeping stack pointers\n")
 
-			stack := mem(uint(g.stack.lo), int(g.stack.hi-g.stack.lo), nil)
+			stack := shell.MemCopy(uint(g.stack.lo), int(g.stack.hi-g.stack.lo), nil)
 
 			for i := 0; i < len(stack); i += 4 {
 				try := uint64(binary.LittleEndian.Uint32(stack[i : i+4]))

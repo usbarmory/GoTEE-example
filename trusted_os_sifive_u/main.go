@@ -15,6 +15,7 @@ import (
 
 	"github.com/usbarmory/tamago/board/qemu/sifive_u"
 	"github.com/usbarmory/tamago/dma"
+	"github.com/usbarmory/tamago/soc/sifive/fu540"
 
 	"github.com/usbarmory/GoTEE-example/internal/semihosting"
 	"github.com/usbarmory/GoTEE-example/internal/shell"
@@ -50,6 +51,8 @@ func init() {
 
 	gotee.TA = taELF
 	gotee.OS = osELF
+
+	shell.RV64 = fu540.RV64
 }
 
 func main() {

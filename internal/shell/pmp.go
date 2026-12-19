@@ -3,9 +3,9 @@
 // Use of this source code is governed by the license
 // that can be found in the LICENSE file.
 
-//go:build sifive_u
+//go:build riscv64
 
-package cmd
+package shell
 
 import (
 	"fmt"
@@ -14,13 +14,13 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/usbarmory/tamago/soc/sifive/fu540"
-
-	"github.com/usbarmory/GoTEE-example/internal/shell"
+	"github.com/usbarmory/tamago/riscv64"
 )
 
+var RV64 *riscv64.CPU
+
 func init() {
-	shell.Add(shell.Cmd{
+	Add(Cmd{
 		Name:    "pmp ",
 		Args:    1,
 		Pattern: regexp.MustCompile(`^pmp (\d+)$`),
@@ -29,7 +29,7 @@ func init() {
 		Fn:      pmpRead,
 	})
 
-	shell.Add(shell.Cmd{
+	Add(Cmd{
 		Name:    "pmp",
 		Args:    7,
 		Pattern: regexp.MustCompile(`^pmp (\d+) ([[:xdigit:]]+) (\S+) (\S+) (\S+) (\d+) (\S+)$`),
@@ -46,7 +46,7 @@ func pmpRead(_ *term.Terminal, arg []string) (res string, err error) {
 		return "", fmt.Errorf("invalid index, %v", err)
 	}
 
-	addr, r, w, x, a, l, err := fu540.RV64.ReadPMP(int(i))
+	addr, r, w, x, a, l, err := RV64.ReadPMP(int(i))
 
 	if err != nil {
 		return
@@ -98,7 +98,7 @@ func pmpWrite(_ *term.Terminal, arg []string) (res string, err error) {
 		return "", fmt.Errorf("invalid l boolean, %v", err)
 	}
 
-	err = fu540.RV64.WritePMP(int(i), addr, r, w, x, int(a), l)
+	err = RV64.WritePMP(int(i), addr, r, w, x, int(a), l)
 
 	return
 }
