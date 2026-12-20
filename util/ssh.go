@@ -6,9 +6,6 @@
 package util
 
 import (
-	"crypto/ecdsa"
-	"crypto/elliptic"
-	"crypto/rand"
 	"encoding/binary"
 	"fmt"
 	"io"
@@ -139,7 +136,7 @@ func (c *Console) Start() (err error) {
 		NoClientAuth: true,
 	}
 
-	key, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	key, err := ssh.GenerateCompositeKey(ssh.KeyAlgoMLDSA44Ed25519)
 
 	if err != nil {
 		return fmt.Errorf("private key generation error: ", err)

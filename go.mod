@@ -9,7 +9,7 @@ require (
 	github.com/usbarmory/armory-boot v0.0.0-20261009095837-4187a21059a3
 	github.com/usbarmory/go-net v0.0.0-20261214131125-ec57ac5b2ddb
 	github.com/usbarmory/tamago v1.27.5
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.59.1-0.20261204172400-d9f41beb107f
 	golang.org/x/term v0.48.0
 )
 
